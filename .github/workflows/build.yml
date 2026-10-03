@@ -1,0 +1,27 @@
+name: Build PDF
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # latexmk picks up ./latexmkrc, so output lands in build/.
+      - uses: xu-cheng/latex-action@v4
+        with:
+          root_file: |
+            main.tex
+            sazetak.tex
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vernii-wvs-pdf
+          path: |
+            build/main.pdf
+            build/sazetak.pdf
+          if-no-files-found: error
