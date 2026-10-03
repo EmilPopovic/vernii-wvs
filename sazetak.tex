@@ -1,0 +1,52 @@
+% Croatian abstract (sažetak) -- separate submission document, max 300 words.
+% Must be marked with the competition title, year and author names.
+% Build: latexmk -pdf sazetak.tex
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\newcommand{\tbd}[1]{\textcolor{red}{[TBD: #1]}}
+\newenvironment{outline}
+  {\color{blue!60!black}\begin{itemize}[leftmargin=*,itemsep=2pt]}
+  {\end{itemize}}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent\textbf{Werner von Siemens Award Croatia 2026} --- Emil Popović,
+Matej Jurasić\\
+Mentor: prof.\ dr.\ sc.\ Mario Kovač
+
+\bigskip
+\noindent{\large\bfseries \tbd{naslov rada na hrvatskom}}
+
+\bigskip
+\noindent\textbf{Sažetak} \tbd{najviše 300 riječi}
+
+\begin{outline}
+  \item Problem: čipovi sposobni pokretati Linux su veliki, skupi i zatvoreni;
+        to koči digitalizaciju malih uređaja i obrazovanje.
+  \item Rješenje: vernii, minimalan RISC-V čip otvorenog koda koji pokreće
+        Linux, dizajniran i verificiran isključivo otvorenim alatima na
+        otvorenom IHP procesu.
+  \item Rezultati: $\sim$160\,kGE logike, 4,41\,mm\textsuperscript{2},
+        75\,MHz, čista verifikacija (DRC, LVS, vremenska analiza); oko
+        8$\times$ manja površina od najbližeg otvorenog čipa.
+  \item Metoda: vremenska analiza HyperBus sučelja iz layouta; pronađene i
+        ispravljene dvije greške u široko korištenom otvorenom kontroleru.
+  \item Primjena: jeftina digitalna jezgra za industrijske i rubne (edge)
+        uređaje, upravljački procesor uz AI akceleratore, obrazovanje,
+        europska suverenost čipova.
+\end{outline}
+
+\medskip
+\noindent\textbf{Ključne riječi:} RISC-V, otvoreni hardver, Linux, sustav na
+čipu, otvoreni PDK, rubno računarstvo, energetska učinkovitost
+
+\end{document}

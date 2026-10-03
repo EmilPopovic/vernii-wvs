@@ -1,0 +1,392 @@
+% vernii -- Werner von Siemens Award Croatia 2026
+% Outline of the award version of the vernii paper (IEEE conference template).
+% Outline points are typeset with \begin{outline}...\end{outline} (blue);
+% missing data is marked with \tbd{...} (red). Remove both as text is written.
+% Build: latexmk -pdf main.tex
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---- drafting helpers ------------------------------------------------------
+\newcommand{\tbd}[1]{\textcolor{red}{[TBD: #1]}}
+\newenvironment{outline}
+  {\color{blue!60!black}\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]}
+  {\end{itemize}}
+\newcommand{\figplaceholder}[2]{% width, label text
+  \fbox{\parbox[c][#1][c]{0.95\linewidth}{\centering\textcolor{gray}{#2}}}}
+
+\newcommand{\vernii}{vernii}
+\newcommand{\frisc}{FRISC-V}
+
+\begin{document}
+
+% Title options (pick one):
+%  (a) vernii: A Minimal, Fully Open-Source Linux-Capable RISC-V Chip for
+%      Low-Cost, Energy-Efficient Digital Systems
+%  (b) Linux on 4.4 mm²: An Open RISC-V Chip as a Digital Core for Industrial
+%      Edge Devices and Accelerators
+\title{\vernii: A Minimal, Fully Open-Source Linux-Capable RISC-V Chip for
+Low-Cost, Energy-Efficient Digital Systems}
+
+\author{
+\IEEEauthorblockN{Emil Popović}
+\IEEEauthorblockA{\textit{Faculty of Electrical Engineering and Computing}\\
+\textit{University of Zagreb}\\
+Zagreb, Croatia\\
+emil.popovic@fer.hr}
+\and
+\IEEEauthorblockN{Matej Jurasić}
+\IEEEauthorblockA{\textit{Faculty of Electrical Engineering and Computing}\\
+\textit{University of Zagreb}\\
+Zagreb, Croatia\\
+matej.jurasic@fer.hr}
+}
+
+\maketitle
+
+\begin{abstract}
+\begin{outline}
+  \item Problem: Linux-capable chips are large, expensive and closed; this
+        slows digitalisation of small devices and hardware education.
+  \item Solution: \vernii{}, a minimal Linux-capable RISC-V SoC designed and
+        verified only with open tools on the open IHP sg13cmos5l process.
+  \item Results: $\sim$160\,kGE logic, 4.41\,mm\textsuperscript{2},
+        75\,MHz, clean signoff (DRC, LVS, timing); $\sim$8$\times$ smaller
+        area than the closest open Linux-capable chip.
+  \item Method: layout-aware HyperBus timing analysis; two bugs found and
+        fixed in a widely used open-source controller.
+  \item Applicability: low-cost digital core for industrial and edge
+        devices, management CPU for AI accelerators, education, European
+        chip sovereignty.
+\end{outline}
+\end{abstract}
+
+\begin{IEEEkeywords}
+RISC-V, open-source hardware, Linux, system-on-chip, open PDK, IHP, HyperBus,
+edge computing, energy efficiency
+\end{IEEEkeywords}
+
+% ============================================================================
+% Criteria: thematic fit (digitalisation, automation, energy, AI)
+\section{Introduction}\label{sec:intro}
+\begin{outline}
+  \item Digitalisation and automation run on embedded processors;
+        Linux-capable ones bring networking, security updates and standard
+        software.
+  \item Today these are either proprietary (licence fees, lock-in) or large
+        open designs (tens of mm\textsuperscript{2}, multi-MGE).
+  \item Open hardware plus open PDKs (IHP sg13cmos5l) make it possible to
+        build custom silicon cheaply and in Europe.
+  \item Goal: the smallest practical chip that still runs Linux, built
+        entirely with open tools.
+\end{outline}
+
+\noindent\textbf{Contributions.} This work makes the following contributions:
+\begin{enumerate}[leftmargin=*]
+  \item a minimal Linux-capable SoC and a breakdown of where its gates go
+        (Section~\ref{sec:arch});
+  \item a complete open RTL-to-GDS implementation with clean signoff
+        (Section~\ref{sec:impl});
+  \item a layout-aware HyperBus timing method, with two controller bugs found
+        and fixed (Section~\ref{sec:hyperbus});
+  \item an assessment of the chip's area, performance and energy against open
+        alternatives (Section~\ref{sec:eval});
+  \item a fully open, reproducible release (Appendix~\ref{app:repro}).
+\end{enumerate}
+
+% ============================================================================
+% The jury rates the team's own work; this section must be unambiguous.
+\section{Team Contribution}\label{sec:team}
+\begin{outline}
+  \item What the team built vs.\ what is reused (Table~\ref{tab:contrib}).
+  \item Who did what between Matej and Emil, per area. \tbd{exact split, with Emil}
+  \item Overlap with any bachelor/master thesis, stated explicitly.
+        \tbd{thesis titles and overlapping parts}
+\end{outline}
+
+\begin{table}[t]
+\caption{Team contribution versus reused components}
+\label{tab:contrib}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.2\linewidth}p{0.38\linewidth}p{0.32\linewidth}@{}}
+\toprule
+\textbf{Area} & \textbf{Built by the team} & \textbf{Reused} \\
+\midrule
+\frisc{} core & MMU, PMP, debug, parameterisation, verification
+  \tbd{exact split} & earlier \frisc{} versions \tbd{list authors} \\
+\vernii{} SoC & integration, memory map, boot flow, LLC, peripheral glue
+  & PULP (AXI, HyperBus, LLC), OpenTitan IP \\
+Physical design & floorplan, power grid, signoff fixes, delay-line macro
+  & LibreLane, OpenROAD, KLayout, IHP PDK \\
+HyperBus timing & testbench, delay extraction, sweeps, bug analysis, patches
+  & PULP HyperBus controller \\
+Software & boot ROM, first-stage boot, Linux bring-up & Linux, OpenSBI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+% Criteria: originality
+\section{Architecture}\label{sec:arch}
+\begin{outline}
+  \item Design principle: minimal gates per feature; reuse proven open IP
+        where it costs no area.
+\end{outline}
+
+\subsection{The \frisc{} Core}
+\begin{outline}
+  \item 5-stage in-order RV32IMA, Sv32 MMU, PMP, RISC-V debug,
+        parameterised.
+\end{outline}
+
+\subsection{Memory System}
+\begin{outline}
+  \item 8\,KiB on-chip memory.
+  \item Last-level cache usable as scratchpad.
+  \item HyperRAM over HyperBus (low pin count).
+\end{outline}
+
+\subsection{Peripherals and Boot}
+\begin{outline}
+  \item JTAG and QSPI boot, SD boot.
+  \item UART, GPIO, ACLINT, PLIC.
+\end{outline}
+
+\begin{figure}[t]
+\centering
+\figplaceholder{5cm}{Block diagram of the \vernii{} SoC}
+\caption{\vernii{} SoC block diagram.}
+\label{fig:block}
+\end{figure}
+
+\begin{table}[t]
+\caption{Area per block}
+\label{tab:area}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Block} & \textbf{Area (kGE)} & \textbf{Share (\%)} \\
+\midrule
+\frisc{} core   & \tbd{} & \tbd{} \\
+\quad MMU / PMP & \tbd{} & \tbd{} \\
+\quad Debug     & \tbd{} & \tbd{} \\
+LLC             & \tbd{} & \tbd{} \\
+HyperBus controller & \tbd{} & \tbd{} \\
+AXI interconnect & \tbd{} & \tbd{} \\
+Peripherals     & \tbd{} & \tbd{} \\
+\midrule
+\textbf{Total logic} & $\sim$160 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+% Criteria: innovativeness, technical quality
+\section{Implementation on an Open Process}\label{sec:impl}
+\begin{outline}
+  \item Flow: LibreLane~3, OpenROAD, KLayout signoff; Nix-pinned,
+        one-command build.
+  \item Floorplan: 2.1\,$\times$\,2.1\,mm die, SRAM and delay-line macros,
+        64-pad ring.
+  \item Signoff: DRC, LVS, density, slew, setup/hold at every corner,
+        75\,MHz (Table~\ref{tab:signoff}).
+\end{outline}
+
+\subsection{Open-PDK Problems Solved}
+\begin{outline}
+  \item One line each, \emph{symptom $\rightarrow$ fix}:
+  \item density fill;
+  \item abstract LEF via pads;
+  \item TopMetal1 spacing;
+  \item IO netlist for LVS;
+  \item SRAM input slew.
+\end{outline}
+
+\begin{figure}[t]
+\centering
+\figplaceholder{6cm}{Layout plot (GDS) of the \vernii{} chip}
+\caption{Final layout of \vernii{} (2.1\,$\times$\,2.1\,mm, IHP sg13cmos5l).}
+\label{fig:layout}
+\end{figure}
+
+\begin{table}[t]
+\caption{Signoff summary}
+\label{tab:signoff}
+\centering
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Process            & IHP sg13cmos5l \\
+Die size           & 2.1\,$\times$\,2.1\,mm (4.41\,mm\textsuperscript{2}) \\
+Logic              & $\sim$160\,kGE \\
+Clock frequency    & 75\,MHz \\
+Pads               & 64 \\
+DRC / LVS          & clean / clean \\
+Setup / hold (all corners) & met / met \tbd{WNS per corner} \\
+Max slew / density & clean \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+% Criteria: innovativeness
+\section{Reliable External Memory}\label{sec:hyperbus}
+\begin{outline}
+  \item Why it matters: external RAM is what makes Linux possible on a small
+        chip; a timing error there means a dead chip.
+  \item Method in brief: real controller RTL, delays extracted from the
+        routed layout, device and board variation, automated sweeps.
+\end{outline}
+
+\subsection{Findings}
+\begin{outline}
+  \item Two bugs in a widely used open-source controller, with fixes.
+  \item A reset configuration that works from 40 to 75\,MHz with the fix.
+  \item Margins for clock duty cycle, jitter and board load.
+  \item \tbd{redo results on the final layout}
+\end{outline}
+
+\subsection{Value Beyond This Chip}
+\begin{outline}
+  \item Reusable by every open design using this controller.
+\end{outline}
+
+\begin{figure}[t]
+\centering
+\figplaceholder{4.5cm}{Tap-window map: stock controller vs.\ fixed controller}
+\caption{HyperBus delay-tap window over frequency, stock vs.\ fixed
+controller.}
+\label{fig:tapmap}
+\end{figure}
+
+% ============================================================================
+% Criteria: technical quality
+\section{Verification}\label{sec:verif}
+\begin{outline}
+  \item RISC-V architecture tests across core configurations; directed SoC
+        tests.
+  \item Linux and apheleiaOS boot in RTL simulation; chip-level simulation of
+        the final design.
+  \item FPGA prototype (PYNQ-Z2) running Linux.
+\end{outline}
+
+% ============================================================================
+% Criteria: technical quality, originality
+\section{Evaluation}\label{sec:eval}
+\begin{outline}
+  \item Performance: CoreMark/MHz, Linux boot time. \tbd{measure}
+  \item Area: die area, gates, CoreMark per mm\textsuperscript{2}.
+  \item Energy: post-layout power estimate, energy per CoreMark iteration
+        (labelled as estimate). \tbd{power estimate}
+  \item Comparison with Basilisk~\cite{basilisk}, Cheshire~\cite{cheshire},
+        KianV~\cite{kianv} (Table~\ref{tab:compare}).
+        \tbd{comparison numbers}
+\end{outline}
+
+\begin{table*}[t]
+\caption{\vernii{} compared with open-source Linux-capable RISC-V chips}
+\label{tab:compare}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \textbf{\vernii{} (this work)} & \textbf{Basilisk~\cite{basilisk}}
+ & \textbf{Cheshire~\cite{cheshire}} & \textbf{KianV~\cite{kianv}} \\
+\midrule
+ISA                 & RV32IMA  & \tbd{} & \tbd{} & \tbd{} \\
+Process             & IHP 130\,nm (sg13cmos5l) & \tbd{} & \tbd{} & \tbd{} \\
+Open PDK / open EDA & yes / yes & \tbd{} & \tbd{} & \tbd{} \\
+Die area (mm\textsuperscript{2}) & 4.41 & \tbd{} & \tbd{} & \tbd{} \\
+Logic (kGE)         & $\sim$160 & \tbd{} & \tbd{} & \tbd{} \\
+Frequency (MHz)     & 75 & \tbd{} & \tbd{} & \tbd{} \\
+CoreMark/MHz        & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+CoreMark/mm\textsuperscript{2} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+Power (mW)          & \tbd{est.} & \tbd{} & \tbd{} & \tbd{} \\
+Energy/iteration    & \tbd{est.} & \tbd{} & \tbd{} & \tbd{} \\
+Linux boot time (s) & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+Silicon             & no (signoff) & \tbd{} & \tbd{} & \tbd{} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ============================================================================
+% Criteria: thematic fit, applicability
+\section{Applicability}\label{sec:apply}
+\begin{outline}
+  \item Industrial edge and automation: a cheap Linux-capable controller for
+        sensors, PLC-like nodes, gateways.
+  \item Accelerator companion: a small management CPU next to AI or
+        signal-processing accelerators (scheduling, configuration, I/O).
+  \item Energy efficiency: less silicon and fewer gates for the same task;
+        power scales with the minimal design.
+  \item Cost and sovereignty: no licence fees, European open process,
+        auditable hardware.
+  \item Education: a complete open chip students can study, modify and tape
+        out.
+  \item Path to use: tapeout on IHP's open MPW $\rightarrow$ board
+        $\rightarrow$ measured results.
+\end{outline}
+
+% ============================================================================
+\section{Limitations and Next Steps}\label{sec:limits}
+\begin{outline}
+  \item No silicon yet: state which numbers are signoff results and which are
+        estimates.
+  \item What minimality costs: RV32 only, no FPU, in-order core, limited I/O.
+  \item Next: silicon measurements, publication, industry-oriented variants.
+\end{outline}
+
+% ============================================================================
+\section{Conclusion}\label{sec:concl}
+\begin{outline}
+  \item One sentence per contribution, with headline numbers.
+  \item Link to the open release. \tbd{repository URL}
+\end{outline}
+
+\section*{Acknowledgment}
+\begin{outline}
+  \item Mentor: Prof.\ Mario Kovač.
+  \item Authors of earlier \frisc{} versions; IHP open PDK and MPW;
+        PULP, OpenTitan, LibreLane/OpenROAD communities. \tbd{funding, if any}
+\end{outline}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+% ============================================================================
+\appendices
+
+\section{Reproducing the Build}\label{app:repro}
+\begin{outline}
+  \item Repository links. \tbd{URLs}
+  \item How to reproduce the build (Nix, one command).
+\end{outline}
+
+\section{Additional Figures}\label{app:figs}
+\begin{outline}
+  \item Full HyperBus tap maps.
+  \item Per-corner timing.
+\end{outline}
+
+\section{Thesis Excerpts}\label{app:thesis}
+\begin{outline}
+  \item Only if relevant.
+\end{outline}
+
+\end{document}
