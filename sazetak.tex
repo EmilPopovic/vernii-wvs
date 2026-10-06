@@ -1,5 +1,6 @@
 % Croatian abstract (sažetak) -- separate submission document, max 300 words.
 % Must be marked with the competition title, year and author names.
+% Layout draft: outline points in blue, missing data in red.
 % Build: latexmk -pdf sazetak.tex
 
 \documentclass[11pt,a4paper]{article}
@@ -24,29 +25,41 @@ Matej Jurasić\\
 Mentor: prof.\ dr.\ sc.\ Mario Kovač
 
 \bigskip
-\noindent{\large\bfseries \tbd{naslov rada na hrvatskom}}
+\noindent{\large\bfseries Vernii: minimalni RISC-V čip potpuno otvorenog koda
+koji pokreće Linux, za jeftine i energetski učinkovite digitalne sustave}
 
 \bigskip
 \noindent\textbf{Sažetak} \tbd{najviše 300 riječi}
 
 \begin{outline}
-  \item Problem: čipovi sposobni pokretati Linux su veliki, skupi i zatvoreni;
-        to koči digitalizaciju malih uređaja i obrazovanje.
-  \item Rješenje: vernii, minimalan RISC-V čip otvorenog koda koji pokreće
-        Linux, dizajniran i verificiran isključivo otvorenim alatima na
-        otvorenom IHP procesu.
-  \item Rezultati: $\sim$160\,kGE logike, 4,41\,mm\textsuperscript{2},
-        75\,MHz, čista verifikacija (DRC, LVS, vremenska analiza); oko
-        8$\times$ manja površina od najbližeg otvorenog čipa.
-  \item Metoda: vremenska analiza HyperBus sučelja iz layouta; pronađene i
-        ispravljene dvije greške u široko korištenom otvorenom kontroleru.
-  \item Primjena: jeftina digitalna jezgra za industrijske i rubne (edge)
-        uređaje, upravljački procesor uz AI akceleratore, obrazovanje,
-        europska suverenost čipova.
+  \item Digitalizacija i automatizacija industrije traže umrežene rubne
+        uređaje s Linuxom, kojima cijenu po komadu određuje površina
+        silicija; dosadašnji čipovi otvorenog koda s Linuxom, izrađeni
+        otvorenim alatima, aplikacijski su procesori, a najnoviji, Basilisk,
+        zauzima 34,4\,mm\textsuperscript{2}.
+  \item Vernii sadrži tek nešto više od onoga što Linux s virtualnom
+        memorijom treba:
+        32-bitnu jezgru s jedinicom za upravljanje memorijom, priručnu
+        memoriju od 8\,KiB koja služi i za pokretanje te sučelje HyperBus od
+        13 izvoda prema 64\,MiB vanjske memorije.
+  \item Izveden otvorenim alatima u IHP-ovu otvorenom procesu od 130\,nm,
+        radi na 75\,MHz uz 160 tisuća ekvivalentnih vrata na
+        4,41\,mm\textsuperscript{2}, što je 7,8 puta manje od Basiliska i u rangu
+        mikrokontrolera izrađenih otvorenim alatima u istoj tehnologiji; bez
+        ulazno-izlaznih ćelija troši 59\,mW.
+  \item Simulacija s kašnjenjima izvučenima iz rasporeda pokazuje da DDR
+        sučelje prema vanjskoj memoriji radi u svim procesnim kutovima uz
+        početnu postavku linija za kašnjenje.
+  \item Opis sklopovlja, tijek izrade i raspored su otvoreni: čip se može provjeriti,
+        koristiti bez licenci i proizvesti na europskom otvorenom
+        višeprojektnom waferu.
+  \item Namijenjen je industrijskim pristupnicima, programabilnim
+        upravljačima i čvorovima senzora, a može služiti i kao upravljački
+        procesor uz akceleratore umjetne inteligencije.
 \end{outline}
 
 \medskip
-\noindent\textbf{Ključne riječi:} RISC-V, otvoreni hardver, Linux, sustav na
-čipu, otvoreni PDK, rubno računarstvo, energetska učinkovitost
+\noindent\textbf{Ključne riječi:} RISC-V, otvoreni hardver, otvoreni PDK,
+Linux, sustav na čipu, rubno računarstvo
 
 \end{document}

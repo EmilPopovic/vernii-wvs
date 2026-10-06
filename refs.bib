@@ -1,37 +1,265 @@
-% Starter entries -- verify every field against the original source before
-% submission. Add: RISC-V ISA manual, IHP open PDK, LibreLane, OpenROAD,
-% KLayout, PULP HyperBus controller, OpenTitan, OpenSBI, CoreMark, PYNQ-Z2,
-% earlier FRISC-V publications.
+@inproceedings{basilisk,
+  author    = {Sauter, Philippe and Benz, Thomas and Scheffler, Paul and Povi{\v{s}}er, Martin and G{\"u}rkaynak, Frank K. and Benini, Luca},
+  title     = {Basilisk: A 34~mm\textsuperscript{2} End-to-End Open-Source 64-bit {Linux}-Capable {RISC-V} {SoC} in 130nm {BiCMOS}},
+  booktitle = {Proc. IEEE Hot Chips 37 Symp. ({HCS})},
+  address   = {Stanford, CA, USA},
+  month     = aug,
+  year      = {2025},
+  pages     = {1--14},
+  doi       = {10.1109/HCS66204.2025.11154384},
+  note      = {Poster. Preprint: arXiv:2505.10060}
+}
 
-@misc{basilisk,
-  author       = {Sauter, Paul and Benz, Thomas and Scheffler, Paul and others},
-  title        = {Basilisk: An End-to-End Open-Source {Linux}-Capable {RISC-V}
-                  {SoC} in 130nm {CMOS}},
-  howpublished = {arXiv preprint},
-  year         = {2025},
-  note         = {TODO: verify authors, year and venue}
+@inproceedings{croc,
+  author    = {Sauter, Philippe and Benz, Thomas and Scheffler, Paul and Pochert, Hannah and W{\"u}thrich, Luisa and Povi{\v{s}}er, Martin and Muheim, Beat and G{\"u}rkaynak, Frank K. and Benini, Luca},
+  title     = {Croc: An End-to-End Open-Source Extensible {RISC-V} {MCU} Platform to Democratize Silicon},
+  booktitle = {RISC-V Summit Europe},
+  address   = {Paris, France},
+  month     = may,
+  year      = {2025},
+  note      = {Preprint: arXiv:2502.05090}
+}
+
+@inproceedings{crocedu,
+  author    = {Zelioli, Enrico and Sauter, Philippe and Benz, Thomas and Pochert, Hannah and W{\"u}thrich, Luisa and Muheim, Beat and G{\"u}rkaynak, Frank K. and Benini, Luca},
+  title     = {Croc: Training the Next Generation Chip Designers on Domain-Specific End-to-End Open Source Silicon},
+  booktitle = {Proc. IEEE Hot Chips 38 Symp. ({HCS})},
+  year      = {2026},
+  note      = {Poster. Preprint: arXiv:2606.25673}
+}
+
+@inproceedings{hypercroc,
+  author    = {Sauter, Philippe and Benz, Thomas and Scheffler, Paul and Benini, Luca},
+  title     = {{HyperCroc}: End-to-End Open-Source {RISC-V} {MCU} with a Plug-In Interface for Domain-Specific Accelerators},
+  booktitle = {RISC-V Summit Europe},
+  address   = {Bologna, Italy},
+  month     = jun,
+  year      = {2026},
+  note      = {Preprint: arXiv:2603.12308}
+}
+
+@inproceedings{iguana,
+  author    = {Benz, Thomas and Scheffler, Paul and Sch{\"o}nleber, Jannis and Benini, Luca},
+  title     = {Iguana: An End-to-End Open-Source {Linux}-capable {RISC-V} {SoC} in 130nm {CMOS}},
+  booktitle = {RISC-V Summit Europe},
+  address   = {Barcelona, Spain},
+  month     = jun,
+  year      = {2023},
+  doi       = {10.3929/ethz-b-000641980},
+  note      = {Extended abstract}
 }
 
 @article{cheshire,
-  author  = {Ottaviano, Alessandro and Benz, Thomas and Scheffler, Paul and
-             Benini, Luca},
-  title   = {Cheshire: A Lightweight, {Linux}-Capable {RISC-V} Host Platform
-             for Domain-Specific Accelerator Plug-In},
-  journal = {IEEE Transactions on Circuits and Systems II: Express Briefs},
+  author  = {Ottaviano, Alessandro and Benz, Thomas and Scheffler, Paul and Benini, Luca},
+  title   = {Cheshire: A Lightweight, {Linux}-Capable {RISC-V} Host Platform for Domain-Specific Accelerator Plug-In},
+  journal = {IEEE Trans. Circuits Syst. II, Exp. Briefs},
+  volume  = {70},
+  number  = {10},
+  pages   = {3777--3781},
+  month   = oct,
   year    = {2023},
-  note    = {TODO: verify volume, number, pages}
+  doi     = {10.1109/TCSII.2023.3289186}
 }
 
 @misc{kianv,
   author       = {Dabui, Hirosh},
-  title        = {{KianV}: A {RISC-V} {Linux}-Capable {SoC}},
-  howpublished = {GitHub repository},
-  note         = {TODO: URL, access date, and silicon/tapeout reference}
+  title        = {{KianV} {SV32} ({MMU}) {RV32IMA} {Zicntr} {Zicsr} {Zifencei} {SSTC} {Linux/XV6} {SoC} ({GF180MCU})},
+  url          = {https://github.com/splinedrive/gf180mcu-kianv-rv32ima-sv32},
+  note         = {Accessed Oct. 2026}
 }
 
-@article{friscv,
-  author  = {Popović, Emil and Jurasić, Matej and Mlinarić, Hrvoje and Kovač, Mario},
-  title   = {{FRISC-V} and {ApheleiaOS}: Running an Operating System on an
-             Extended {RISC-V} Core Implemented on an {FPGA} Platform},
-  year    = {2026}
+@inproceedings{openroad,
+  author    = {Ajayi, Tutu and Chhabria, Vidya A. and Foga{\c{c}}a, Mateus and Hashemi, Soheil and Hosny, Abdelrahman and Kahng, Andrew B. and Kim, Minsoo and Lee, Jeongsup and Mallappa, Uday and Neseem, Marina and Pradipta, Geraldo and Reda, Sherief and Saligane, Mehdi and Sapatnekar, Sachin S. and Sechen, Carl and Shalan, Mohamed and Swartz, William and Wang, Lutong and Wang, Zhehong and Woo, Mingyu and Xu, Bangqi},
+  title     = {Toward an Open-Source Digital Flow: First Learnings from the {OpenROAD} Project},
+  booktitle = {Proc. 56th Annu. Design Automation Conf. ({DAC})},
+  address   = {Las Vegas, NV, USA},
+  month     = jun,
+  year      = {2019},
+  pages     = {1--4},
+  doi       = {10.1145/3316781.3326334}
+}
+
+@misc{yosys,
+  author       = {Wolf, Claire},
+  title        = {{Yosys} {Open} {SYnthesis} {Suite}},
+  url          = {https://yosyshq.net/yosys/},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{klayout,
+  author       = {K{\"o}fferlein, Matthias},
+  title        = {{KLayout}: {Layout Viewer and Editor}},
+  url          = {https://www.klayout.de},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{librelane,
+  author       = {{FOSSi Foundation}},
+  title        = {{LibreLane}: {ASIC} Implementation Flow Infrastructure},
+  url          = {https://github.com/librelane/librelane},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{ihppdk,
+  author       = {{IHP GmbH}},
+  title        = {{IHP Open Source PDK}},
+  url          = {https://github.com/IHP-GmbH/IHP-Open-PDK},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{hyperbus,
+  author       = {{PULP Platform}},
+  title        = {{HyperBus} v2: {AXI4} {HyperBus} Controller},
+  url          = {https://github.com/pulp-platform/hyperbus},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{opensbi,
+  author       = {{RISC-V International}},
+  title        = {{RISC-V Open Source Supervisor Binary Interface (OpenSBI)}},
+  url          = {https://github.com/riscv-software-src/opensbi},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{riscvpriv,
+  author       = {{RISC-V International}},
+  title        = {The {RISC-V} {Instruction Set Manual}, {Volume II}: {Privileged Architecture}},
+  url          = {https://github.com/riscv/riscv-isa-manual/releases/tag/20250508},
+  month        = may,
+  year         = {2025},
+  note         = {Version 20250508}
+}
+
+@misc{verilator,
+  author       = {Snyder, Wilson and Wasson, Paul and Galbi, Duane and Lore, Geza and others},
+  title        = {{Verilator}},
+  url          = {https://verilator.org},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{icarus,
+  author       = {Williams, Stephen},
+  title        = {{Icarus} {Verilog}},
+  url          = {https://steveicarus.github.io/iverilog/},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{archtest,
+  author       = {{RISC-V International}},
+  title        = {{RISC-V Architectural Certification Tests}},
+  url          = {https://github.com/riscv/riscv-arch-test},
+  note         = {Accessed Oct. 2026}
+}
+
+@manual{hyperram,
+  organization = {Integrated Silicon Solution, Inc. ({ISSI})},
+  title        = {{IS66WVH32M8DALL/BLL}, {IS67WVH32M8DALL/BLL}: 32M x 8 {HyperRAM}},
+  month        = nov,
+  year         = {2024},
+  note         = {Datasheet, Rev. A7},
+  url          = {https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7957/PdfFile_103421.pdf}
+}
+
+@misc{opentitan,
+  author       = {{lowRISC CIC}},
+  title        = {{OpenTitan}: Open Source Silicon Root of Trust},
+  url          = {https://opentitan.org},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{iguanagallery,
+  author       = {{ETH Z{\"u}rich Integrated Systems Laboratory}},
+  title        = {{Iguana}},
+  howpublished = {ETH Z{\"u}rich chip gallery, \url{http://asic.ethz.ch/2023/Iguana.html}},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{hyperbuspr,
+  title        = {Refactor {HyperBus} into asynchronous, isochronous, and synchronous
+                  variants},
+  howpublished = {pulp-platform/hyperbus pull request~\#36,
+                  \url{https://github.com/pulp-platform/hyperbus/pull/36}},
+  year         = {2026},
+  note         = {Draft, not merged. Accessed Oct. 2026}
+}
+
+@misc{kianvnews,
+  author       = {Dabui, Hirosh},
+  title        = {{KianV}: A {Linux}-capable {RISC-V} {SoC} on {GF180MCU}},
+  howpublished = {wafer.space news, \url{https://wafer.space/news/kianv-riscv-soc}},
+  month        = jun,
+  year         = {2026},
+  note         = {Accessed Oct. 2026}
+}
+
+@inproceedings{friscv,
+  author    = {Popović, Emil and Jurasić, Matej and Mlinarić, Hrvoje and Kovač, Mario},
+  title     = {{FRISC-V} and {ApheleiaOS}: Running an Operating System on an
+               Extended {RISC-V} Core Implemented on an {FPGA} Platform},
+  booktitle = {Proc. Int. Symp. ELMAR},
+  address   = {Zadar, Croatia},
+  year      = {2026}
+}
+
+@misc{coremark,
+  author       = {{EEMBC}},
+  title        = {{CoreMark}: An {EEMBC} Benchmark},
+  url          = {https://github.com/eembc/coremark},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{vexriscv,
+  author       = {{SpinalHDL}},
+  title        = {{VexRiscv}: A {FPGA} Friendly 32 bit {RISC-V} {CPU} Implementation},
+  url          = {https://github.com/SpinalHDL/VexRiscv},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{litexlinux,
+  author       = {{LiteX-Hub}},
+  title        = {Linux on {LiteX-VexRiscv}},
+  url          = {https://github.com/litex-hub/linux-on-litex-vexriscv},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{riscvdbg,
+  author       = {{PULP Platform}},
+  title        = {{RISC-V} Debug Support for {PULP} Cores},
+  url          = {https://github.com/pulp-platform/riscv-dbg},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{apbuart,
+  author       = {{PULP Platform}},
+  title        = {{APB} {UART}},
+  url          = {https://github.com/pulp-platform/apb_uart},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{rvplic,
+  author       = {{PULP Platform}},
+  title        = {{RISC-V} Platform-Level Interrupt Controller},
+  url          = {https://github.com/pulp-platform/rv_plic},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{otperiph,
+  author       = {{PULP Platform}},
+  title        = {Selected Peripherals from {OpenTitan} with {PULP} Patches},
+  url          = {https://github.com/pulp-platform/opentitan_peripherals},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{pulpaxi,
+  author       = {{PULP Platform}},
+  title        = {{AXI} {SystemVerilog} Synthesizable {IP} Modules},
+  url          = {https://github.com/pulp-platform/axi},
+  note         = {Accessed Oct. 2026}
+}
+
+@misc{pulp,
+  author       = {{PULP Platform}},
+  title        = {{PULP}: Parallel Ultra-Low Power Open-Source Hardware},
+  url          = {https://pulp-platform.org},
+  note         = {Accessed Oct. 2026}
 }
