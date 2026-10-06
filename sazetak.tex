@@ -1,6 +1,5 @@
 % Croatian abstract (sažetak) -- separate submission document, max 300 words.
 % Must be marked with the competition title, year and author names.
-% Layout draft: outline points in blue, missing data in red.
 % Build: latexmk -pdf sazetak.tex
 
 \documentclass[11pt,a4paper]{article}
@@ -8,13 +7,6 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=2.5cm]{geometry}
-\usepackage{xcolor}
-\usepackage{enumitem}
-
-\newcommand{\tbd}[1]{\textcolor{red}{[TBD: #1]}}
-\newenvironment{outline}
-  {\color{blue!60!black}\begin{itemize}[leftmargin=*,itemsep=2pt]}
-  {\end{itemize}}
 
 \pagestyle{empty}
 
@@ -29,34 +21,36 @@ Mentor: prof.\ dr.\ sc.\ Mario Kovač
 koji pokreće Linux, za jeftine i energetski učinkovite digitalne sustave}
 
 \bigskip
-\noindent\textbf{Sažetak} \tbd{najviše 300 riječi}
+\noindent\textbf{Sažetak}
 
-\begin{outline}
-  \item Digitalizacija i automatizacija industrije traže umrežene rubne
-        uređaje s Linuxom, kojima cijenu po komadu određuje površina
-        silicija; dosadašnji čipovi otvorenog koda s Linuxom, izrađeni
-        otvorenim alatima, aplikacijski su procesori, a najnoviji, Basilisk,
-        zauzima 34,4\,mm\textsuperscript{2}.
-  \item Vernii sadrži tek nešto više od onoga što Linux s virtualnom
-        memorijom treba:
-        32-bitnu jezgru s jedinicom za upravljanje memorijom, priručnu
-        memoriju od 8\,KiB koja služi i za pokretanje te sučelje HyperBus od
-        13 izvoda prema 64\,MiB vanjske memorije.
-  \item Izveden otvorenim alatima u IHP-ovu otvorenom procesu od 130\,nm,
-        radi na 75\,MHz uz 160 tisuća ekvivalentnih vrata na
-        4,41\,mm\textsuperscript{2}, što je 7,8 puta manje od Basiliska i u rangu
-        mikrokontrolera izrađenih otvorenim alatima u istoj tehnologiji; bez
-        ulazno-izlaznih ćelija troši 59\,mW.
-  \item Simulacija s kašnjenjima izvučenima iz rasporeda pokazuje da DDR
-        sučelje prema vanjskoj memoriji radi u svim procesnim kutovima uz
-        početnu postavku linija za kašnjenje.
-  \item Opis sklopovlja, tijek izrade i raspored su otvoreni: čip se može provjeriti,
-        koristiti bez licenci i proizvesti na europskom otvorenom
-        višeprojektnom waferu.
-  \item Namijenjen je industrijskim pristupnicima, programabilnim
-        upravljačima i čvorovima senzora, a može služiti i kao upravljački
-        procesor uz akceleratore umjetne inteligencije.
-\end{outline}
+\medskip
+\noindent Digitalizacija i automatizacija industrije oslanjaju se na sve veći
+broj umreženih rubnih uređaja, poput pristupnika, programabilnih upravljača,
+čvorova senzora i upravljačkih sklopova punionica električnih vozila. Mnogi od
+njih pokreću Linux, a kako se proizvode u velikim serijama, cijena procesora
+plaća se u svakom primjerku. Čipovi otvorenog koda koji pokreću Linux, a
+izrađeni su otvorenim alatima i potvrđeni na siliciju, dosad su bili veliki
+aplikacijski procesori poput Basiliska, koji zauzima
+34,4\,mm\textsuperscript{2} u tehnologiji od 130\,nm.
+
+U radu je predstavljen Vernii, sustav na čipu (SoC) potpuno otvorenog koda
+temeljen na arhitekturi RISC-V, koji sadrži tek nešto više od onoga što
+zahtijeva Linux s virtualnom memorijom. Uz 32-bitnu jezgru FRISC-V s jedinicom
+za upravljanje memorijom ima priručnu memoriju od 8\,KiB, koja služi i za
+pokretanje sustava, te sučelje HyperBus od 13 izvoda prema 64\,MiB vanjske
+memorije. Čip je izveden otvorenim alatima u IHP-ovu otvorenom procesu od
+130\,nm. Projektiran je za rad na 75\,MHz, sadrži 160 tisuća ekvivalentnih
+logičkih vrata i zauzima 4,41\,mm\textsuperscript{2}, što je 7,8 puta manje od
+Basiliska i usporedivo s mikrokontrolerskim čipovima izrađenima otvorenim
+alatima u istoj tehnologiji. Simulacija s kašnjenjima izvučenima iz rasporeda
+potvrđuje da sučelje prema vanjskoj memoriji radi u svim procesnim kutovima.
+
+Opis sklopovlja, tijek izrade i raspored su otvoreni, pa se čip može u
+potpunosti pregledati, prilagoditi bez licencnih naknada i proizvesti na
+europskom višeprojektnom waferu. Vernii tako donosi Linux po cijeni silicija
+mikrokontrolera u industrijsku automatizaciju i elektrifikaciju, a u većem
+čipu može služiti i kao upravljački procesor uz akcelerator umjetne
+inteligencije.
 
 \medskip
 \noindent\textbf{Ključne riječi:} RISC-V, otvoreni hardver, otvoreni PDK,
