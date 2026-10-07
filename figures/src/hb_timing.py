@@ -13,8 +13,9 @@ report, out = sys.argv[1], sys.argv[2]
 html = open(report).read()
 
 plt.rcParams.update({
+    "pdf.fonttype": 42,
     "font.family": "serif",
-    "font.serif": ["Times", "Nimbus Roman", "DejaVu Serif"],
+    "font.serif": ["Liberation Serif", "DejaVu Serif"],
     "font.size": 8,
     "axes.linewidth": 0.5,
     "xtick.major.width": 0.5,
