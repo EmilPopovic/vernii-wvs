@@ -5,6 +5,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage[croatian]{babel}
 \usepackage{lmodern}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
@@ -27,36 +28,37 @@ za jeftine industrijske uređaje\par}
 \noindent\textbf{Sažetak}
 
 \medskip
-\noindent Digitalizacija i automatizacija industrije oslanjaju se na sve veći
-broj umreženih rubnih uređaja, poput pristupnika, programabilnih upravljača,
-čvorova senzora i upravljačkih sklopova punionica električnih vozila. Mnogi od
-njih pokreću Linux, a kako se proizvode u velikim serijama, površina silicija procesora izravno
-utječe na cijenu svakog uređaja. Čipovi otvorenog koda koji pokreću Linux, a
-izrađeni su otvorenim alatima i potvrđeni na siliciju, dosad su bili veliki
-aplikacijski procesori poput Basiliska, koji zauzima
-34,4\,mm\textsuperscript{2} u tehnologiji od 130\,nm.
+\noindent Digitalizacija, automatizacija i elektrifikacija industrije oslanjaju
+se na sve veći broj umreženih rubnih uređaja, poput pristupnika, programabilnih
+upravljača i upravljačkih sklopova punionica električnih vozila. Mnogi pokreću
+Linux, a kako se proizvode u velikim serijama, površina silicija njihova
+procesora izravno utječe na cijenu svakog uređaja. Čipovi koji pokreću Linux, a
+izrađeni su otvorenim alatima, dosad su bili veliki aplikacijski procesori.
 
-U radu je predstavljen Vernii, sustav na čipu (SoC) potpuno otvorenog koda
-temeljen na arhitekturi RISC-V, s ciljem da bude što manji čip koji može pokretati Linux. Uz 32-bitnu jezgru FRISC-V s jedinicom
-za upravljanje memorijom ima priručnu memoriju od 8\,KiB, koja služi i za
-pokretanje sustava, te sučelje HyperBus od 13 izvoda prema 64\,MiB vanjske
-memorije. Čip je izveden otvorenim alatima u IHP-ovu otvorenom procesu od
-130\,nm. Projektiran je za rad na 75\,MHz, sadrži 160 tisuća ekvivalentnih
-logičkih vrata i zauzima 4,41\,mm\textsuperscript{2}, što je 7,8 puta manje od
-Basiliska i usporedivo s mikrokontrolerskim čipovima izrađenima otvorenim alatima u tehnologijama od 130\,nm. Jedinica za upravljanje memorijom i jedinica za atomske
-operacije, koje mikrokontroler ne treba, zauzimaju samo 7,4\,\% logike.
-Netlista nakon izrade rasporeda u simulaciji pokreće Linux, a simulacija s
-kašnjenjima izvučenima iz rasporeda potvrđuje da sučelje prema vanjskoj
-memoriji radi u svim procesnim kutovima.
+U radu je predstavljen Vernii, sustav na čipu potpuno otvorenog koda temeljen
+na arhitekturi RISC-V, s ciljem da bude što manji čip koji pokreće Linux. Uz
+32-bitnu jezgru FRISC-V s jedinicom za upravljanje memorijom sadrži priručnu
+memoriju od 8\,KiB i sučelje HyperBus od samo 13 izvoda prema 64\,MiB vanjske
+memorije. Čip je izveden isključivo otvorenim alatima u IHP-ovu otvorenom
+procesu od 130\,nm. Projektiran je za rad na 75\,MHz i zauzima
+4,41\,mm\textsuperscript{2}, što je 7,8 puta manje od prethodnog takvog čipa u
+tehnologiji od 130\,nm i usporedivo s mikrokontrolerskim čipovima izrađenima
+istim alatima. Na wafer promjera 200\,mm stane oko 5900 čipova Vernii, a
+prethodnog tek oko 760. Dodatno sklopovlje potrebno za Linux zauzima samo
+7,4\,\% logike. Prema našim saznanjima, Vernii je najmanji čip izrađen
+otvorenim alatima koji pokreće Linux i za koji je objavljena površina. U
+simulaciji netliste nakon izrade rasporeda Linux se uspješno pokreće, a sučelje
+prema vanjskoj memoriji radi u svim procesnim kutovima.
 
-Opis sklopovlja, tijek izrade i raspored su otvoreni, pa se čip može u
-potpunosti pregledati, prilagoditi bez licencnih naknada i proizvesti na
-europskom višeprojektnom waferu. Vernii je namijenjen uređajima u industrijskoj automatizaciji i elektrifikaciji kojima treba Linux uz cijenu silicija na razini mikrokontrolera, a u većem
-čipu može služiti i kao upravljački procesor uz akcelerator umjetne
-inteligencije.
+Budući da su opis sklopovlja, tijek izrade i raspored otvoreni, čip se može
+prilagoditi i proizvesti u Europi bez vlasničkih alata i licencnih naknada, a
+pripremljen je za IHP-ov višeprojektni wafer. Vernii donosi Linux uređajima za
+industrijsku automatizaciju i elektrifikaciju uz cijenu silicija na razini
+mikrokontrolera, a može poslužiti i kao upravljački procesor uz akcelerator
+umjetne inteligencije.
 
 \medskip
-\noindent\raggedright\textbf{Ključne riječi:} RISC-V, otvoreni hardver, otvoreni PDK,
-Linux, sustav na čipu, rubno računarstvo
+\noindent\raggedright\textbf{Ključne riječi:} RISC-V, otvoreni hardver, Linux,
+sustav na čipu, industrijska automatizacija, rubno računarstvo
 
 \end{document}

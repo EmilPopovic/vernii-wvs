@@ -70,22 +70,22 @@ matej.jurasic@fer.hr}
 Networked edge devices in industrial automation increasingly run Linux, and the
 silicon area of their processor directly affects the unit cost. The
 Linux-capable systems-on-chip (SoCs) implemented with open-source tools and
-demonstrated in silicon so far are large application-class designs. Basilisk,
-for example, occupies 34.4\,\mmsq{} in a 130\,nm process. We present \vernii{},
-a fully open-source RISC-V SoC built to find out how small a Linux-capable chip
-can be. It combines an RV32IMA core with an Sv32 memory management unit (MMU), an 8\,KiB
-cache that can also serve as boot memory, and a 13-pin HyperBus interface to
+demonstrated in silicon so far are large application-class designs. We present
+\vernii{}, a fully open-source RISC-V SoC built to find out how small a
+Linux-capable chip can be. It combines an RV32IMA core with an Sv32 memory
+management unit (MMU), an 8\,KiB cache and a 13-pin HyperBus interface to
 64\,MiB of external memory. Implemented in IHP's open 130\,nm process with an
 open-source flow, the chip signs off at 75\,MHz with 160 thousand gate
 equivalents (kGE) of logic on a 4.41\,\mmsq{} die. This is 7.8 times smaller
-than Basilisk and within the range of the microcontroller-class chips built
-with open tools in 130\,nm. The MMU and the atomic unit, which
-a microcontroller core does not have, take only 7.4\,\% of the logic. The
-post-layout netlist boots Linux in simulation, and simulations with delays
-extracted from the layout show that the double-data-rate memory interface
-works at all process corners. The register-transfer-level (RTL) design, the
-implementation flow and the layout are all open, so the chip can be fabricated
-on a European multi-project wafer without proprietary tools or license fees.
+than the earlier Linux-capable chip built with open tools in 130\,nm and within
+the range of the microcontroller-class chips built with the same tools. The MMU
+and the atomic unit, which a microcontroller core does not have, take only
+7.4\,\% of the logic. The post-layout netlist boots Linux in simulation, and
+simulations with delays extracted from the layout show that the
+double-data-rate memory interface works at all process corners. The
+register-transfer-level (RTL) design, the implementation flow and the layout
+are all open, so the chip can be fabricated on a European multi-project wafer
+without proprietary tools or license fees.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -121,7 +121,7 @@ built from open components with open tools has therefore not been
 established.
 
 This paper presents \vernii{}, an SoC built around the \frisc{}
-core~\cite{friscv} and implemented in IHP's CMOS-only sg13cmos5l process. It
+core~\cite{friscv} and implemented in IHP's sg13cmos5l process. It
 occupies 4.41\,\mmsq{}, contains 160 thousand gate equivalents (kGE) of logic
 and signs off at 75\,MHz. The MMU and the atomic unit, which a microcontroller core does not have, take
 only 7.4\,\% of the logic, and the whole chip is within the area range of the
@@ -208,9 +208,9 @@ reached a measured 62\,MHz with 1140\,kGE of standard cells on a 34.4\,\mmsq{}
 die. All three are application-class designs with a 64-bit core and floating
 point.
 
-The authors of Basilisk compare it with the other open-flow chips in 130\,nm,
-all smaller designs of 53 to 230\,kGE that are not
-application-class~\cite{basilisk}. One of them is MLEM, a tapeout of the
+The authors of Basilisk compare it with the other open-flow chips in
+130\,nm~\cite{basilisk}, all smaller designs of 53 to 300\,kGE that are not
+application-class. One of them is MLEM, a tapeout of the
 teaching platform Croc~\cite{croc}. Croc's successor, HyperCroc~\cite{hypercroc}, adds a HyperBus interface and a
 plug-in port for accelerators, but it is still a microcontroller.
 
@@ -226,13 +226,9 @@ boots mainline Linux. In this work, we build an SoC and a chip around it.
 % ============================================================================
 \section{Architecture}\label{sec:arch}
 
-Running Linux with virtual memory requires a supervisor mode with page-based
-address translation (Sv32 on 32-bit RISC-V), atomic instructions, a timer, an
-interrupt controller, a console and enough external memory for the kernel and
-user space~\cite{riscvpriv,opensbi}.
-\vernii{} implements these and, to save area, leaves out floating point,
-compressed instructions, a 64-bit datapath and private caches.
-Fig.~\ref{fig:block} shows the block diagram.
+Fig.~\ref{fig:block} shows the block diagram of \vernii{}. To save area, it
+leaves out floating point, compressed instructions, a 64-bit datapath and
+private caches, none of which Linux requires~\cite{riscvpriv,opensbi}.
 
 \subsection{Core}
 
@@ -245,7 +241,7 @@ unit for multiplication and division.
 
 \subsection{Memory System}
 
-The core, the debug module and an external AXI-Lite port share a memory hub. The
+The core and the debug module share a memory hub. The
 hub arbitrates between them and routes each access either to the cache and
 external memory or to a register demultiplexer that serves the boot ROM and the
 peripherals.
@@ -262,9 +258,9 @@ system.
 \subsection{External Memory}
 
 External memory consists of two 32\,MiB HyperRAM devices~\cite{hyperram} on a
-shared HyperBus. HyperBus is a source-synchronous DDR interface with an 8-bit
-data bus, a clock, a read-write data strobe and a chip select for each device.
-With the reset line, it uses 13 pins. An SDRAM interface of the same capacity
+shared HyperBus, a source-synchronous DDR bus with only 13 pins: eight for data,
+a clock, a read-write data strobe, a chip select for each device and a reset
+line. An SDRAM interface of the same capacity
 needs about three times as many and would not fit in the 64-pad ring. The bus is
 driven by the PULP HyperBus controller~\cite{hyperbus}. Two 16-tap delay-line
 macros shift the transmitted clock and the received data strobe, nominally by a
@@ -290,7 +286,7 @@ ACLINT, the boot ROM and the SCB.
 
 \vernii{} can also serve as the host processor of a larger chip. An accelerator
 on the same die, for example for neural-network inference or signal processing,
-would access memory through the AXI-Lite port of the memory hub and be
+would access memory through an AXI-Lite port of the memory hub and be
 configured by the core through external ports of the register demultiplexer.
 The chip presented here has no accelerator, and its external register port
 connects to the configuration registers of the HyperBus controller.
@@ -345,7 +341,7 @@ occupy 1.16\,\mmsq{} at 70\,\% utilization and the seven macros 0.37\,\mmsq{}.
 \centering
 \includegraphics[width=\textwidth]{figures/hb_timing.pdf}
 \caption{Worst slack of each transmit (TX) and receive (RX) delay-tap pair at
-75\,MHz; the outlined pair is the reset setting.}
+75\,MHz, with the taps sorted by delay; the outlined pair is the reset setting.}
 \label{fig:taps}
 \end{figure*}
 
@@ -389,8 +385,7 @@ refill, which keeps the chip select low for about 50 clock cycles, or
 We swept all 256 combinations of the 16 transmit and 16 receive taps at every
 corner, with both the shortest and the longest clock-to-strobe delay of the
 HyperRAM. Fig.~\ref{fig:taps} shows the result at 75\,MHz. Thirty tap pairs work
-at every corner, among them the reset setting of the controller. The stripes in
-the maps follow from the non-monotonic tap codes. For the reset setting, we
+at every corner, including the reset setting. For the reset setting, we
 also ran longer tests with random traffic, extra latency on every access and the
 complete power-up sequence, as well as combined cases in which pin load, board
 skew and on-chip variation all work against setup or hold. All of them pass,
@@ -420,7 +415,8 @@ frequency. Against Basilisk, the only other Linux-capable chip in the table,
 and clock frequency are in the same range as theirs.
 
 Most of the saving comes from the 32-bit datapath without floating point, the
-single shared cache and the narrow memory interface. A 200\,mm wafer holds about
+single shared cache, the lightweight memory hub in place of an AXI interconnect
+and the narrow memory interface. A 200\,mm wafer holds about
 5,900 \vernii{} dies, compared with about 5,200 for MLEM and 760 for Basilisk,
 assuming square dies, a 0.1\,mm scribe line and 3\,mm edge exclusion. Because
 yield also falls as dies get larger, the difference in good dies per wafer is
@@ -438,11 +434,15 @@ Chip & Linux & Area (\mmsq) & Logic (kGE) & $f$ (MHz) \\
 \vernii{} & yes & 4.41 & 160 & 75 \\
 Basilisk~\cite{basilisk} & yes & 34.4 & 1140 & 62 \\
 MLEM (Croc) & no & 5.0 & 102 & 80 \\
-HEP & no & 13.7 & $\approx$230 & 25 \\
-Ghazi & no & 6.9 & $\approx$200 & 12.5 \\
+HEP & no & 13.7 & 230\rlap{\textsuperscript{a}} & 25 \\
+Ghazi & no & 6.9 & 299\rlap{\textsuperscript{b}} & 12.5 \\
 GreenRio & no & 2.0 & 53 & 80 \\
 \bottomrule
 \end{tabular*}
+\par\smallskip
+{\footnotesize\raggedright \textsuperscript{a}\,Estimated in~\cite{basilisk} assuming 50\,\%
+placement density. \textsuperscript{b}\,From the published
+layout~\cite{ghazirepo}, without the flip-flop-based memories.\par}
 \end{table}
 
 \subsection{Cost of Linux Support}
@@ -457,12 +457,12 @@ placement and routing. The shares in Fig.~\ref{fig:area} are relative to the
 
 The MMU, including the TLBs and the page-table walker, accounts for 6.5\,\% of
 the logic and the atomic unit for 0.9\,\%. Linux support in the core thus costs
-7.4\,\%. The external memory system, consisting of the HyperBus controller and
-the memory hub with the cache, accounts for another 19.4\,\%
-(Section~\ref{sec:timing}). The remaining 73.2\,\% of the logic belongs to
-blocks that microcontrollers also contain. The rest of the core, dominated by
-the pipeline and the register file, accounts for 28.4\,\%, and the
-peripherals, the debug module and the buses for 44.8\,\%.
+7.4\,\%. The external memory system (the HyperBus controller and the memory hub
+with the cache) accounts for another 19.4\,\% (Section~\ref{sec:timing}). The
+remaining 73.2\,\% of the logic belongs to blocks that microcontrollers also
+contain. The rest of the core, mainly the pipeline and the register file,
+accounts for 28.4\,\%, and the peripherals, the debug module and the buses for
+44.8\,\%.
 
 \subsection{Running Linux}
 
@@ -491,33 +491,31 @@ clock gating is the most direct way to bring the power down.
 % ============================================================================
 \section{Applicability and Limitations}\label{sec:apply}
 
-\vernii{} targets high-volume embedded Linux devices such as industrial
-gateways and controllers. Another example is the communication controller of
-electric-vehicle chargers, for which open-source stacks such as
-EVerest~\cite{everest} implement the OCPP and ISO~15118 protocols on embedded
-Linux. Owing to its small area, \vernii{} can also be integrated as the host
-processor next to an on-chip accelerator, e.g., for neural-network inference.
+Linux support takes only a small share of the logic in \vernii{}, so a device
+that needs Linux for networking and software updates but little computing power
+does not need an application-class processor. The single-issue in-order core
+and the small cache suit such control and communication tasks rather than
+compute-intensive workloads. Owing to its small area, \vernii{} can also be
+integrated as the host processor next to an on-chip accelerator, e.g., for
+neural-network inference.
 
-All results reported here are pre-silicon and based on signoff and simulation.
-The single-issue in-order core and the small shared cache make \vernii{}
-suitable for control and communication workloads.
+All results are pre-silicon, based on signoff and simulation.
 
 % ============================================================================
 \section{Conclusion}\label{sec:concl}
 
 \vernii{} fits a Linux-capable RISC-V SoC into 4.41\,\mmsq{} of an open 130\,nm
-process, within the area range of
-the microcontroller-class chips implemented with open flows in 130\,nm, and its
-MMU and atomic unit take only 7.4\,\% of the logic. The chip signs off at
-75\,MHz with 160\,kGE of logic, its post-layout netlist boots Linux in
-simulation, and its DDR memory interface works at every process corner with the
-reset delay setting. The chip is prepared for fabrication on one of IHP's multi-project wafer
-runs.
-Next, we plan to measure the fabricated silicon and add clock gating for idle
-blocks. The source code of the SoC~\cite{verniirepo} and of the chip
-implementation~\cite{verniichip} is publicly available.
+process, within the area range of the microcontroller-class chips implemented
+with open flows in 130\,nm, and its MMU and atomic unit take only 7.4\,\% of
+the logic. The chip signs off at 75\,MHz with 160\,kGE of logic, its
+post-layout netlist boots Linux in simulation, and its DDR memory interface
+works at every process corner with the reset delay setting. The chip is
+prepared for fabrication on one of IHP's multi-project wafer runs. Next, we
+plan to measure the fabricated silicon. The source code of the
+SoC~\cite{verniirepo} and of the chip implementation~\cite{verniichip} is
+publicly available.
 
-\IEEEtriggeratref{10}
+\IEEEtriggeratref{12}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

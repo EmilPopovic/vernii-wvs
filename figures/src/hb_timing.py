@@ -1,4 +1,6 @@
-# HyperBus tap maps, from the hyperbus_timing report
+# HyperBus tap maps, from the hyperbus_timing report, with the taps sorted by
+# their characterized delay (delay_line.json)
+import json
 import re
 import sys
 
@@ -9,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 
-report, out = sys.argv[1], sys.argv[2]
+report, delays, out = sys.argv[1], sys.argv[2], sys.argv[3]
 html = open(report).read()
 
 plt.rcParams.update({
@@ -35,6 +37,16 @@ for tip in re.findall(r'<td class="m[^"]*" data-tip="([^"]*)"', html):
     m = re.match(r"TX (\d+) / RX (\d+) · (\w+) · (.*)", tip)
     maps.setdefault(m[3], np.full((16, 16), np.nan))[int(m[1]), int(m[2])] = slack(tip)
 
+# delay of each tap per corner, mean of rising and falling edge; the order is
+# the same at every corner, so one order serves all three maps
+delay = {c: (np.array(v["rise"]) + np.array(v["fall"])) / 2
+         for c, v in json.load(open(delays))["corners"].items()}
+order = np.argsort(delay["typ"])
+for c in delay:
+    assert (np.argsort(delay[c]) == order).all(), c
+rank = np.argsort(order)
+ticks = [0, 5, 10, 15]
+
 cmap = plt.get_cmap("viridis").copy()
 cmap.set_bad("#d62728")
 vmax = 2.0
@@ -47,14 +59,16 @@ step = (right - left - side * H / W) / 2
 
 for col, corner in enumerate(("fast", "typ", "slow")):
     ax = fig.add_axes([left + col * step, 0.2, side * H / W, side])
-    image = ax.imshow(maps[corner], cmap=cmap, vmin=0, vmax=vmax, origin="lower",
-                      interpolation="nearest")
-    ax.add_patch(Rectangle((12 - 0.5, 9 - 0.5), 1, 1, fill=False, ec="white", lw=1.0))
+    image = ax.imshow(maps[corner][np.ix_(order, order)], cmap=cmap, vmin=0, vmax=vmax,
+                      origin="lower", interpolation="nearest")
+    ax.add_patch(Rectangle((rank[12] - 0.5, rank[9] - 0.5), 1, 1, fill=False, ec="white",
+                           lw=1.0))
     ax.set_title(corner, pad=2)
-    ax.set_xticks([0, 5, 10, 15])
-    ax.set_yticks([0, 5, 10, 15])
-    ax.set_xlabel("RX tap", labelpad=1)
-    ax.set_ylabel("TX tap", labelpad=1)
+    labels = [f"{delay[corner][order[t]]:.1f}" for t in ticks]
+    ax.set_xticks(ticks, labels)
+    ax.set_yticks(ticks, labels)
+    ax.set_xlabel("RX delay (ns)", labelpad=1)
+    ax.set_ylabel("TX delay (ns)", labelpad=1)
 
 cax = fig.add_axes([0.925, 0.4, 0.013, 0.49])
 bar = fig.colorbar(image, cax=cax, extend="max")
