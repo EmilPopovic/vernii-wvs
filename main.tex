@@ -70,22 +70,22 @@ matej.jurasic@fer.hr}
 Networked edge devices in industrial automation increasingly run Linux, and the
 silicon area of their processor directly affects the unit cost. The
 Linux-capable systems-on-chip (SoCs) implemented with open-source tools and
-demonstrated in silicon so far are large application-class designs. We present
-\vernii{}, a fully open-source RISC-V SoC built to find out how small a
-Linux-capable chip can be. It combines an RV32IMA core with an Sv32 memory
-management unit (MMU), an 8\,KiB cache and a 13-pin HyperBus interface to
-64\,MiB of external memory. Implemented in IHP's open 130\,nm process with an
-open-source flow, the chip signs off at 75\,MHz with 160 thousand gate
-equivalents (kGE) of logic on a 4.41\,\mmsq{} die. This is 7.8 times smaller
-than the earlier Linux-capable chip built with open tools in 130\,nm and within
-the range of the microcontroller-class chips built with the same tools. The MMU
-and the atomic unit, which a microcontroller core does not have, take only
-7.4\,\% of the logic. The post-layout netlist boots Linux in simulation, and
-simulations with delays extracted from the layout show that the
-double-data-rate memory interface works at all process corners. The
-register-transfer-level (RTL) design, the implementation flow and the layout
-are all open, so the chip can be fabricated on a European multi-project wafer
-without proprietary tools or license fees.
+demonstrated in silicon so far are large application-class designs, such as
+Basilisk from the PULP platform. We present \vernii{}, a fully open-source
+RISC-V SoC built to find out how small a Linux-capable chip can be. It combines
+an RV32IMA core with an Sv32 memory management unit (MMU), an 8\,KiB cache and
+a 13-pin HyperBus interface to 64\,MiB of external memory. Implemented in IHP's
+open 130\,nm process with an open-source flow, the chip signs off at 75\,MHz
+with 160 thousand gate equivalents (kGE) of logic on a 4.41\,\mmsq{} die. This
+is 7.8 times smaller than Basilisk and within the range of the
+microcontroller-class chips built with open tools in 130\,nm. The MMU and the
+atomic unit, which a microcontroller core does not have, take only 7.4\,\% of
+the logic. The post-layout netlist boots Linux in simulation, and simulations
+with delays extracted from the layout show that the double-data-rate memory
+interface works at all process corners. The register-transfer-level (RTL)
+design, the implementation flow and the layout are all open, so the chip can be
+fabricated on a European multi-project wafer without proprietary tools or
+license fees.
 \end{abstract}
 
 \begin{IEEEkeywords}
