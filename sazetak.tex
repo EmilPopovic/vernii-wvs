@@ -5,8 +5,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[croatian]{babel}
 \usepackage{lmodern}
+\usepackage{hrhyphen}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Vernii: sažetak},
@@ -15,50 +15,53 @@
 \pagestyle{empty}
 
 \begin{document}
+\frenchspacing
 
-\noindent\textbf{Werner von Siemens Award Croatia 2026} --- Emil Popović,
-Matej Jurasić\\
-Mentor: prof.\ dr.\ sc.\ Mario Kovač
-
-\bigskip
-\noindent{\raggedright\large\bfseries Vernii: minimalni RISC-V čip koji pokreće Linux,
-za jeftine industrijske uređaje\par}
-
-\bigskip
-\noindent\textbf{Sažetak}
+\noindent\textbf{Werner von Siemens Award Croatia 2026}
 
 \medskip
-\noindent Digitalizacija, automatizacija i elektrifikacija industrije oslanjaju
-se na sve veći broj umreženih rubnih uređaja, poput pristupnika, programabilnih
-upravljača i upravljačkih sklopova punionica električnih vozila. Mnogi pokreću
-Linux, a kako se proizvode u velikim serijama, površina silicija njihova
-procesora izravno utječe na cijenu svakog uređaja. Čipovi koji pokreću Linux, a
-izrađeni su otvorenim alatima, dosad su bili veliki aplikacijski procesori.
+{\setlength{\parskip}{0.3\baselineskip}
+\setlength{\parindent}{0pt}
 
-U radu je predstavljen Vernii, sustav na čipu potpuno otvorenog koda temeljen
-na arhitekturi RISC-V, s ciljem da bude što manji čip koji pokreće Linux. Uz
-32-bitnu jezgru FRISC-V s jedinicom za upravljanje memorijom sadrži priručnu
-memoriju od 8\,KiB i sučelje HyperBus od samo 13 izvoda prema 64\,MiB vanjske
-memorije. Čip je izveden isključivo otvorenim alatima u IHP-ovu otvorenom
-procesu od 130\,nm. Projektiran je za rad na 75\,MHz i zauzima
-4,41\,mm\textsuperscript{2}, što je 7,8 puta manje od prethodnog takvog čipa u
-tehnologiji od 130\,nm i usporedivo s mikrokontrolerskim čipovima izrađenima
-istim alatima. Na wafer promjera 200\,mm stane oko 5900 čipova Vernii, a
-prethodnog tek oko 760. Dodatno sklopovlje potrebno za Linux zauzima samo
-7,4\,\% logike. Prema našim saznanjima, Vernii je najmanji čip izrađen
-otvorenim alatima koji pokreće Linux i za koji je objavljena površina. U
-simulaciji netliste nakon izrade rasporeda Linux se uspješno pokreće, a sučelje
-prema vanjskoj memoriji radi u svim procesnim kutovima.
-
-Budući da su opis sklopovlja, tijek izrade i raspored otvoreni, čip se može
-prilagoditi i proizvesti u Europi bez vlasničkih alata i licencnih naknada, a
-pripremljen je za IHP-ov višeprojektni wafer. Vernii donosi Linux uređajima za
-industrijsku automatizaciju i elektrifikaciju uz cijenu silicija na razini
-mikrokontrolera, a može poslužiti i kao upravljački procesor uz akcelerator
-umjetne inteligencije.
+{\raggedright\textbf{Autori:} Emil Popović, Matej Jurasić\\
+\textbf{Mentor:} prof.\ dr.\ sc.\ Mario Kovač\\
+\textbf{Naslov rada:} Vernii: minimalni \mbox{RISC-V} čip s podrškom za Linux
+namijenjen industrijskim uređajima niske~cijene\par}
 
 \medskip
-\noindent\raggedright\textbf{Ključne riječi:} RISC-V, otvoreni hardver, Linux,
-sustav na čipu, industrijska automatizacija, rubno računarstvo
+\textbf{Sažetak}
+
+Uređaji u industrijskoj automatizaciji sve češće rade pod operacijskim sustavom
+Linux, koji im pruža razvijenu mrežnu podršku i redovite sigurnosne
+nadogradnje. Za njegovo je izvođenje, međutim, potrebno sklopovlje znatno
+složenije od mikrokontrolera, a budući da je riječ o serijskim proizvodima,
+površina silicija izravno utječe na njihovu cijenu. Dosad objavljena rješenja
+otvorenog koda te namjene, poput Basiliska s ETH-a u Zürichu, veliki su
+aplikacijski procesori. U ovom se radu predstavlja Vernii, sustav na čipu koji
+je uz punu podršku za Linux po veličini usporediv s mikrokontrolerom.
+
+Temelji se na \mbox{32-bitnoj} jezgri \mbox{FRISC-V} s privilegijskim razinama
+i sklopovskom virtualnom memorijom, razvijenoj na FER-u. Svi ostali dijelovi
+projektirani su tako da im površina bude što manja. Čip je u potpunosti izveden
+otvorenim alatima u \mbox{IHP-ovoj} tehnologiji od 130\,nm i pripremljen za
+proizvodnju.
+
+Vernii zauzima 4,41\,mm\textsuperscript{2} i predviđen je za rad na frekvenciji
+od 75\,MHz. Time je gotovo osam puta manji od Basiliska. Simulacije konačnog
+fizičkog dizajna potvrđuju da se Linux uspješno pokreće te da sučelje prema
+vanjskoj memoriji ispravno funkcionira pri svim očekivanim odstupanjima
+procesa, napona i temperature. Sklopovlje potrebno za podršku operacijskom
+sustavu zauzima tek 7,4\,\% logike.
+
+Vernii je stoga prikladan za cjenovno povoljne industrijske uređaje namijenjene
+komunikaciji i upravljanju. Zahvaljujući maloj površini može se ugraditi i u
+veći čip kao glavni procesor uz akcelerator ili koprocesor, primjerice za
+umjetnu inteligenciju ili obradu signala. S obzirom na to da je cijeli projekt
+otvoren, proizvodnja je moguća u Europi bez licencnih naknada.
+
+\textbf{Ključne riječi:} \mbox{RISC-V}; Linux; sustav na čipu; otvoreno
+sklopovlje; otvoreni alati; industrijska automatizacija
+
+}
 
 \end{document}

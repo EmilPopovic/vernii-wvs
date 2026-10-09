@@ -1,0 +1,4 @@
+% Croatian hyphenation without babel, which fails with older LaTeX kernels.
+% Falls back silently to the default patterns if Croatian ones are missing.
+\ProvidesPackage{hrhyphen}[2026/10/09 Croatian hyphenation without babel]
+\@ifundefined{l@croatian}{}{\AtBeginDocument{\language=\l@croatian\relax}}
