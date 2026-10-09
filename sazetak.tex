@@ -31,32 +31,37 @@ namijenjen industrijskim uređajima niske~cijene\par}
 \medskip
 \textbf{Sažetak}
 
-Industrijski uređaji sve češće koriste operacijski sustav Linux. Za njega je
-potrebno sklopovlje znatno složenije od mikrokontrolera. Kod serijskih
-proizvoda površina silicija izravno utječe na cijenu. Čipovi te namjene
-izrađeni otvorenim alatima dosad su bili veliki aplikacijski procesori. Među
-njima je i Basilisk s ETH-a u Zürichu. U ovom se radu predstavlja Vernii. To je
-sustav na čipu s podrškom za Linux projektiran tako da bude što manji.
+U industrijskoj automatizaciji Linux se sve češće upotrebljava u uređajima
+kojima su potrebni mrežna komunikacija i redovite nadogradnje programske
+podrške. U serijskoj proizvodnji površina čipa izravno utječe na njegovu
+cijenu. U radu je predstavljen Vernii, sustav na čipu projektiran s ciljem da
+na što manjoj površini omogući rad Linuxa.
 
-Temelji se na \mbox{32-bitnoj} jezgri \mbox{FRISC-V} razvijenoj na FER-u. Ona
-ima privilegijske razine i sklopovsku virtualnu memoriju. Čip je u potpunosti
-izveden otvorenim alatima u \mbox{IHP-ovoj} tehnologiji od 130\,nm. Sav je
-izvorni kod javno dostupan.
+Temelji se na \mbox{32-bitnoj} \mbox{FRISC-V} procesorskoj jezgri razvijenoj
+na FER-u, s podrškom za privilegijske razine izvođenja, virtualnu memoriju i
+atomične instrukcije. Sadrži 8\,KiB priručne memorije, a HyperBus sučeljem
+povezuje se sa 64\,MiB vanjske memorije. Projektiran je za \mbox{IHP-ovu}
+130\,nm tehnologiju isključivo alatima otvorenog koda.
 
-Vernii zauzima 4,41\,mm\textsuperscript{2} i predviđen je za rad na frekvenciji
-od 75\,MHz. Time je gotovo osam puta manji od Basiliska. Po površini je
-usporediv s mikrokontrolerima izrađenima na isti način. Sklopovlje potrebno za
-operacijski sustav čini tek 7,4\,\% logike. Simulacije konačnog fizičkog
-dizajna potvrđuju da se Linux uspješno pokreće i da sučelje prema vanjskoj
-memoriji ispravno radi pri svim očekivanim odstupanjima u proizvodnji i radnim
-uvjetima.
+Vernii zauzima 4,41\,mm\textsuperscript{2} i zadovoljava vremenske zahtjeve za
+rad na frekvenciji od 75\,MHz. Površina mu je gotovo osam puta manja od
+površine Basiliska, usporedivog sustava s podrškom za Linux. U rasponu je
+površina mikrokontrolera projektiranih otvorenim alatima. Jedinica za upravljanje
+memorijom i jedinica za atomične instrukcije zajedno čine samo 7,4\,\% logike.
+Linux se uspješno pokreće u simulaciji konačnog sklopa, a simulacije s kašnjenjima
+iz fizičkog nacrta potvrđuju ispravan rad memorijskog sučelja pri ispitanim
+proizvodnim odstupanjima, naponima i temperaturama.
 
-U dostupnoj literaturi nije objavljen manji čip te vrste projektiran otvorenim
-alatima. Vernii je pripremljen za izradu u sklopu IHP-ove višeprojektne serije.
-Nakon toga slijedi ispitivanje gotovih primjeraka.
+Prema objavljenim podacima, Vernii je najmanji čip s podrškom za Linux projektiran
+alatima otvorenog koda. Mala površina čini ga prikladnim za industrijske
+upravljačke i komunikacijske uređaje kojima nije potrebna velika
+procesorska snaga. Izvorni kod i fizički nacrt javno su dostupni, što
+olakšava prilagodbu sustava i omogućuje njegovu proizvodnju u Europi bez
+komercijalnih razvojnih alata. Čip je pripremljen za proizvodnju u IHP-u, a
+sljedeći je korak ispitivanje proizvedenih primjeraka.
 
 {\raggedright\textbf{Ključne riječi:} \mbox{RISC-V}; Linux; sustav na čipu;
-otvoreno sklopovlje; otvoreni alati; rubno računarstvo\par}
+otvoreno sklopovlje; otvoreni alati\par}
 
 }
 
