@@ -1,0 +1,61 @@
+% Written application (pisana prijava) -- Werner von Siemens Award Croatia.
+% Required: name, contact, study, module/profile, year of study, title, mentor.
+% Build: latexmk -pdf prijava.tex
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hrhyphen}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prijava na natječaj},
+  pdfauthor={Emil Popović, Matej Jurasić}}
+
+\pagestyle{empty}
+
+\begin{document}
+\frenchspacing
+
+\begin{center}
+{\large Prijava na natječaj\par}
+\smallskip
+{\large Werner von Siemens Award Croatia 2026\par}
+\end{center}
+
+\bigskip
+{\raggedright\noindent\textbf{Naslov rada:} Vernii: A Minimal Linux-Capable
+\mbox{RISC-V} Chip for Low-Cost Industrial Devices\\
+\textbf{Naslov rada na hrvatskom:} Vernii: minimalni \mbox{RISC-V} čip s podrškom
+za Linux namijenjen industrijskim uređajima niske~cijene\par}
+
+\medskip
+\noindent\textbf{Mentor:} prof.\ dr.\ sc.\ Mario Kovač
+
+\bigskip
+\noindent\textbf{Studenti}
+
+\medskip
+\noindent
+\begin{tabular}{@{}>{\bfseries}p{0.27\linewidth}p{0.66\linewidth}@{}}
+Ime i prezime & Emil Popović \\
+E-pošta & \href{mailto:emil.popovic@fer.hr}{emil.popovic@fer.hr} \\
+Fakultet & Sveučilište u Zagrebu Fakultet elektrotehnike i računarstva \\
+Studij & Diplomski studij Računarstvo \\
+Modul & Računalno inženjerstvo \\
+Godina studija & 1.~godina diplomskog studija \\
+\end{tabular}
+
+\bigskip
+\noindent
+\begin{tabular}{@{}>{\bfseries}p{0.27\linewidth}p{0.66\linewidth}@{}}
+Ime i prezime & Matej Jurasić \\
+E-pošta & \href{mailto:matej.jurasic@fer.hr}{matej.jurasic@fer.hr} \\
+Fakultet & Sveučilište u Zagrebu Fakultet elektrotehnike i računarstva \\
+Studij & Diplomski studij Računarstvo \\
+Modul & Računalno inženjerstvo \\
+Godina studija & 1.~godina diplomskog studija \\
+\end{tabular}
+
+\end{document}
