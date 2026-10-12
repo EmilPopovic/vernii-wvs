@@ -15,7 +15,7 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,fit,arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Vernii: A Minimal Linux-Capable RISC-V Chip for Low-Cost Industrial Devices},
+\hypersetup{pdftitle={Vernii: An Embedded Linux-Capable RISC-V Processor Chip for Edge-AI-Based Industrial Devices},
   pdfauthor={Emil Popović, Matej Jurasić}}
 \usepackage{xurl}
 % inside URLs prefer breaks at / . - _ and break within words only when needed
@@ -47,8 +47,8 @@
 
 \begin{document}
 
-\title{\vernii: A Minimal Linux-Capable RISC-V Chip for Low-Cost Industrial
-Devices}
+\title{\vernii: An Embedded Linux-Capable RISC-V Processor Chip for
+Edge-AI-Based Industrial Devices}
 
 \author{
 \IEEEauthorblockN{Emil Popović}
@@ -67,29 +67,31 @@ matej.jurasic@fer.hr}
 \maketitle
 
 \begin{abstract}
-Networked edge devices in industrial automation increasingly run Linux, and the
-silicon area of their processor directly affects the unit cost. The
-Linux-capable systems-on-chip (SoCs) implemented with open-source tools and
-demonstrated in silicon so far are large application-class designs, such as
-Basilisk from the PULP platform. We present \vernii{}, a fully open-source
-RISC-V SoC built to find out how small a Linux-capable chip can be. It combines
-an RV32IMA core with an Sv32 memory management unit (MMU), an 8\,KiB cache and
-a 13-pin HyperBus interface to 64\,MiB of external memory. Implemented in IHP's
-open 130\,nm process with an open-source flow, the chip signs off at 75\,MHz
-with 160 thousand gate equivalents (kGE) of logic on a 4.41\,\mmsq{} die. This
-is 7.8 times smaller than Basilisk and within the range of the
-microcontroller-class chips built with open tools in 130\,nm. The MMU and the
-atomic unit, which a microcontroller core does not have, take only 7.4\,\% of
-the logic. The post-layout netlist boots Linux in simulation, and simulations
-with delays extracted from the layout show that the double-data-rate memory
-interface works at all process corners. The register-transfer-level (RTL)
-design, the implementation flow and the layout are all open, so the chip can be
-fabricated on a European multi-project wafer without proprietary tools or
-license fees.
+Networked edge devices in industrial automation increasingly run Linux, and
+many of them now also run artificial intelligence (AI) inference on dedicated
+accelerators that are managed by a Linux-capable host processor. In such
+high-volume devices, the silicon area of that processor directly affects the
+unit cost. The Linux-capable systems-on-chip (SoCs) implemented with
+open-source tools and demonstrated in silicon so far are large
+application-class designs, such as Basilisk from the PULP platform. We present
+\vernii{}, a fully open-source RISC-V SoC built to find out how small such a
+host processor can be. It combines an RV32IMA core with an Sv32 memory
+management unit (MMU), an 8\,KiB cache and a 13-pin HyperBus interface to
+64\,MiB of external memory. Implemented in IHP's open 130\,nm process with an
+open-source flow, the chip signs off at 75\,MHz with 160 thousand gate
+equivalents (kGE) of logic on a 4.41\,\mmsq{} die. This is 7.8 times smaller
+than Basilisk and within the range of the microcontroller-class chips built
+with open tools in 130\,nm. The MMU and the atomic unit, which a
+microcontroller core does not have, take only 7.4\,\% of the logic. The
+post-layout netlist boots Linux in simulation, and simulations with delays
+extracted from the layout show that the double-data-rate memory interface works
+at all process corners. The register-transfer-level (RTL) design, the
+implementation flow and the layout are all open, so the chip can be fabricated
+on a European multi-project wafer without proprietary tools or license fees.
 \end{abstract}
 
 \begin{IEEEkeywords}
-RISC-V, open-source hardware, open PDK, Linux, system-on-chip, edge computing
+RISC-V, open-source hardware, open PDK, Linux, system-on-chip, edge AI
 \end{IEEEkeywords}
 
 % ============================================================================
@@ -98,10 +100,13 @@ RISC-V, open-source hardware, open PDK, Linux, system-on-chip, edge computing
 Industrial digitalization and automation rely on a growing number of networked
 edge devices, such as gateways, programmable controllers, sensor hubs and the
 communication controllers of electric-vehicle chargers. Many of them run Linux
-for its network stack, security updates and software ecosystem. Linux requires
-a processor with privilege modes and a memory management unit (MMU). In
-high-volume products, the silicon area of this processor directly affects the
-unit cost.
+for its network stack, security updates and software ecosystem, and a growing
+number also run AI inference locally on dedicated accelerators that the Linux
+host manages. Linux requires a processor with privilege modes and a memory
+management unit (MMU). In high-volume products, the silicon area of this
+processor directly affects the unit cost, and when the host shares a die with
+an AI accelerator, every square millimeter it occupies is unavailable to the
+accelerator.
 
 Such processors are usually proprietary and closed to inspection, and a fully
 open alternative has become feasible only recently. RISC-V provides an open
@@ -121,13 +126,15 @@ built from open components with open tools has therefore not been
 established.
 
 This paper presents \vernii{}, an SoC built around the \frisc{}
-core~\cite{friscv} and implemented in IHP's sg13cmos5l process. It
-occupies 4.41\,\mmsq{}, contains 160 thousand gate equivalents (kGE) of logic
-and signs off at 75\,MHz. The MMU and the atomic unit, which a microcontroller core does not have, take
-only 7.4\,\% of the logic, and the whole chip is within the area range of the
-microcontroller-class chips implemented with open flows in 130\,nm. To our knowledge, \vernii{} is the smallest Linux-capable chip
-implemented with an open-source flow for which the area has been published.
-All of its design sources are open.
+core~\cite{friscv} and implemented in IHP's sg13cmos5l process. It occupies
+4.41\,\mmsq{}, contains 160 thousand gate equivalents (kGE) of logic and signs
+off at 75\,MHz. The MMU and the atomic unit, which a microcontroller core does
+not have, take only 7.4\,\% of the logic, and the whole chip is within the area
+range of the microcontroller-class chips implemented with open flows in
+130\,nm. To our knowledge, \vernii{} is the smallest Linux-capable chip
+implemented with an open-source flow for which the area has been published. Its
+small area also makes it a candidate host processor for an on-chip AI
+accelerator (Section~\ref{sec:arch}). All of its design sources are open.
 
 Section~\ref{sec:arch} describes the architecture and Section~\ref{sec:impl}
 the implementation. Section~\ref{sec:timing} verifies the timing of the
@@ -284,12 +291,16 @@ platform~\cite{pulp}, and the QSPI host and GPIO from
 OpenTitan~\cite{opentitan}. We developed the memory hub with its cache, the
 ACLINT, the boot ROM and the SCB.
 
+\subsection{Host for an Accelerator}
+
 \vernii{} can also serve as the host processor of a larger chip. An accelerator
 on the same die, for example for neural-network inference or signal processing,
 would access memory through an AXI-Lite port of the memory hub and be
 configured by the core through external ports of the register demultiplexer.
-The chip presented here has no accelerator, and its external register port
-connects to the configuration registers of the HyperBus controller.
+The core would then run Linux, the network stack and the accelerator driver,
+while the accelerator executes the inference itself. The chip presented here
+has no accelerator, and its external register port connects to the
+configuration registers of the HyperBus controller.
 
 \begin{figure}[t]
 \centering
@@ -495,9 +506,9 @@ Linux support takes only a small share of the logic in \vernii{}, so a device
 that needs Linux for networking and software updates but little computing power
 does not need an application-class processor. The single-issue in-order core
 and the small cache suit such control and communication tasks rather than
-compute-intensive workloads. Owing to its small area, \vernii{} can also be
-integrated as the host processor next to an on-chip accelerator, e.g., for
-neural-network inference.
+compute-intensive workloads. In edge AI devices, these workloads run on a
+dedicated accelerator, and owing to its small area, \vernii{} can be integrated
+next to one on the same die as its host processor.
 
 All results are pre-silicon, based on signoff and simulation.
 
@@ -507,15 +518,15 @@ All results are pre-silicon, based on signoff and simulation.
 \vernii{} fits a Linux-capable RISC-V SoC into 4.41\,\mmsq{} of an open 130\,nm
 process, within the area range of the microcontroller-class chips implemented
 with open flows in 130\,nm, and its MMU and atomic unit take only 7.4\,\% of
-the logic. The chip signs off at 75\,MHz with 160\,kGE of logic, its
-post-layout netlist boots Linux in simulation, and its DDR memory interface
-works at every process corner with the reset delay setting. The chip is
-prepared for fabrication on one of IHP's multi-project wafer runs. Next, we
-plan to measure the fabricated silicon. The source code of the
-SoC~\cite{verniirepo} and of the chip implementation~\cite{verniichip} is
-publicly available.
+the logic. This makes it a compact host processor for edge AI accelerators. The
+chip signs off at 75\,MHz with 160\,kGE of logic, its post-layout netlist boots
+Linux in simulation, and its DDR memory interface works at every process corner
+with the reset delay setting. The chip is prepared for fabrication on one of
+IHP's multi-project wafer runs. Next, we plan to measure the fabricated
+silicon. The source code of the SoC~\cite{verniirepo} and of the chip
+implementation~\cite{verniichip} is publicly available.
 
-\IEEEtriggeratref{12}
+\IEEEtriggeratref{10}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
